@@ -194,7 +194,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--or)}
 .ch p{margin:0;color:var(--mute);max-width:44ch}
 .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);align-items:start}
 .cg figure{margin:0}
-.cg figure:nth-child(-n+2){grid-column:1/-1}
+.cg figure:first-child{grid-column:1/-1}
 .tv{position:relative;border-radius:18px;padding:clamp(8px,1.2vw,14px);background:linear-gradient(135deg,#f6f4fa,#b9b4c4 45%,#efedf4 55%,#7c7690);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--or)}
 .tv .in{position:relative;border-radius:10px;overflow:hidden;background:#000}
 .tv video{display:block;width:100%;height:auto}
@@ -209,14 +209,13 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--or)}
 .cg figcaption{margin-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
 .cg figcaption b{font-size:18px}
 .cg figcaption span{font-size:14px;color:var(--mute)}
-.cg figure:nth-child(1) .tv,.cg figure:nth-child(3) .tv{box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--vi)}
-.cg figure:nth-child(4) .tv{box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--li)}
+.cg figure:nth-child(2) .tv{box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--vi)}
+.cg figure:nth-child(3) .tv{box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--li)}
 @media(max-width:700px){.cg{grid-template-columns:1fr}}
 </style>
 <section class="band cine" id="edits"><div class="wrap">
   <div class="ch"><h2><span>out of the box</span>Creative Edits</h2><p>Unique ideas, told my own way. Mood, rhythm and color, cut and graded in CapCut. Tap a screen to turn the sound on.</p></div>
   <div class="cg">
-    <figure><div class="tv"><div class="in"><span class="rec">REC</span><span class="snd">tap for sound</span><video src="parfume1.mp4" poster="parfume1.jpg" muted loop playsinline autoplay preload="auto"></video></div><span class="gl"></span></div><figcaption><span>Perfume ad · 24s</span></figcaption></figure>
     <figure><div class="tv"><div class="in"><span class="rec">REC</span><span class="snd">tap for sound</span><video src="clip1.mp4" poster="clip1.jpg" muted loop playsinline autoplay preload="auto"></video></div><span class="gl"></span></div><figcaption><span>Cinematic edit · 41s</span></figcaption></figure>
     <figure><div class="tv"><div class="in"><span class="rec">REC</span><span class="snd">tap for sound</span><video src="clip2.mp4" poster="clip2.jpg" muted loop playsinline autoplay preload="metadata"></video></div><span class="gl"></span></div><figcaption><span>Story edit · 44s</span></figcaption></figure>
     <figure><div class="tv"><div class="in"><span class="rec">REC</span><span class="snd">tap for sound</span><video src="clip3.mp4" poster="clip3.jpg" muted loop playsinline autoplay preload="metadata"></video></div><span class="gl"></span></div><figcaption><span>Product showcase · 24s</span></figcaption></figure>
@@ -352,13 +351,14 @@ const vids=[
  {src:'ad2.mp4',fit:'contain',t:'Brand',n:'FR3M brand ad',c:['#5b21b6','#c084fc']},
  {src:'product1.mp4',t:'Product',n:'Necklace product ad',c:['#ff4d1f','#ffb36b']},
  {src:'culture1.mp4',fit:'contain',t:'Culture',n:'Betawi culture explainer',c:['#0f9f8f','#a7f3d0']},
+ {src:'parfume1.mp4',fit:'contain',t:'Perfume',n:'Yoba perfume ad',c:['#5b21b6','#c084fc']},
  {cta:true,n:'Your project',c:['#ff4d1f','#ffb36b']}
 ];
 const art=(c,i)=>`<svg viewBox="0 0 90 185" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="v${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs><rect width="90" height="185" fill="url(#v${i})"/><rect x="0" y="130" width="90" height="55" fill="#0002"/><rect x="${24+i*3}" y="78" width="${30-i*2}" height="${44+i*4}" rx="3" fill="#ffffff38"/><rect x="${28+i*3}" y="58" width="${22-i*2}" height="22" rx="3" fill="#ffffff55"/><g opacity=".9"><circle cx="45" cy="40" r="12" fill="#ffffffe6"/><path d="M41 33v14l12-7z" fill="${c[0]}"/></g><rect x="66" y="96" width="14" height="14" rx="7" fill="#fff8"/><rect x="66" y="116" width="14" height="14" rx="7" fill="#fff8"/><rect x="66" y="136" width="14" height="14" rx="7" fill="#fff8"/></svg>`;
 const ctaScr=()=>`<div class="ph cta"><div class="scr"><span class="isl"></span><div class="cw"><span class="rd">REC</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><b>Waiting for your project</b><p>Your brand, your idea, my edit. Let\u2019s collab.</p><a href="#contact">Let\u2019s collab →</a></div><span class="gl"></span></div></div>`;
 const phone=(d,i)=>`<div class="ph"><div class="scr"><span class="isl"></span>${d.src?`<span class="snd">tap for sound</span><video src="${d.src}"${d.fit?' style="object-fit:contain;background:#000"':''} muted loop playsinline autoplay preload="metadata"></video>`:art(d.c,i)}<div class="ov"><b>${d.t}</b><span>${d.n}</span></div><span class="gl"></span></div></div>`;
 
-const caps=['Ad concept · class project, not an official Spotify ad','Promo video · gaming · 1:07','Brand ad · story-driven · 1:41','Product ad · concept & edit · 20s','Culture explainer · on camera & motion graphics · 3:08','Next up · let\u2019s make it together'];
+const caps=['Ad concept · class project, not an official Spotify ad','Promo video · gaming · 1:07','Brand ad · story-driven · 1:41','Product ad · concept & edit · 20s','Culture explainer · on camera & motion graphics · 3:08','Product ad · 24s','Next up · let\u2019s make it together'];
 document.getElementById('reel').innerHTML=vids.map((d,i)=>`<figure>${d.cta?ctaScr():phone(d,'r'+i)}<figcaption>${d.n}<small>${caps[i]}</small></figcaption></figure>`).join('');
 const cols=['#ffffff','#c8ff3a','#ff4d1f','#ffffff','#c084fc','#c8ff3a'];
 document.addEventListener('click',e=>{
