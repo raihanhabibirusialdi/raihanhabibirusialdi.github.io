@@ -194,7 +194,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--or)}
 .ch p{margin:0;color:var(--mute);max-width:44ch}
 .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);align-items:start}
 .cg figure{margin:0}
-.cg figure:first-child{grid-column:1/-1}
+.cg figure:nth-child(-n+2){grid-column:1/-1}
 .tv{position:relative;border-radius:18px;padding:clamp(8px,1.2vw,14px);background:linear-gradient(135deg,#f6f4fa,#b9b4c4 45%,#efedf4 55%,#7c7690);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--or)}
 .tv .in{position:relative;border-radius:10px;overflow:hidden;background:#000}
 .tv video{display:block;width:100%;height:auto}
@@ -209,13 +209,14 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--or)}
 .cg figcaption{margin-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
 .cg figcaption b{font-size:18px}
 .cg figcaption span{font-size:14px;color:var(--mute)}
-.cg figure:nth-child(2) .tv{box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--vi)}
-.cg figure:nth-child(3) .tv{box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--li)}
+.cg figure:nth-child(1) .tv,.cg figure:nth-child(3) .tv{box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--vi)}
+.cg figure:nth-child(4) .tv{box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--li)}
 @media(max-width:700px){.cg{grid-template-columns:1fr}}
 </style>
 <section class="band cine" id="edits"><div class="wrap">
   <div class="ch"><h2><span>out of the box</span>Creative Edits</h2><p>Unique ideas, told my own way. Mood, rhythm and color, cut and graded in CapCut. Tap a screen to turn the sound on.</p></div>
   <div class="cg">
+    <figure><div class="tv"><div class="in"><span class="rec">REC</span><span class="snd">tap for sound</span><video src="parfume1.mp4" poster="parfume1.jpg" muted loop playsinline autoplay preload="auto"></video></div><span class="gl"></span></div><figcaption><span>Perfume ad · 24s</span></figcaption></figure>
     <figure><div class="tv"><div class="in"><span class="rec">REC</span><span class="snd">tap for sound</span><video src="clip1.mp4" poster="clip1.jpg" muted loop playsinline autoplay preload="auto"></video></div><span class="gl"></span></div><figcaption><span>Cinematic edit · 41s</span></figcaption></figure>
     <figure><div class="tv"><div class="in"><span class="rec">REC</span><span class="snd">tap for sound</span><video src="clip2.mp4" poster="clip2.jpg" muted loop playsinline autoplay preload="metadata"></video></div><span class="gl"></span></div><figcaption><span>Story edit · 44s</span></figcaption></figure>
     <figure><div class="tv"><div class="in"><span class="rec">REC</span><span class="snd">tap for sound</span><video src="clip3.mp4" poster="clip3.jpg" muted loop playsinline autoplay preload="metadata"></video></div><span class="gl"></span></div><figcaption><span>Product showcase · 24s</span></figcaption></figure>
